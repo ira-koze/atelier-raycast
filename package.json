@@ -1,0 +1,190 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "atelier",
+  "title": "Atelier",
+  "description": "Thin Raycast client for Atelier OS — quick-capture tasks, memos, bookmarks, search your primary workspace, launch focus sprints, and toggle Aperture via atelier.irakozehornet.com or local Atelier Hub.",
+  "icon": "command-icon.png",
+  "author": "irakozehornet",
+  "categories": [
+    "Productivity",
+    "Applications",
+    "Web"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "commands": [
+    {
+      "name": "quick-add-task",
+      "title": "Quick-Add Task",
+      "subtitle": "Atelier",
+      "description": "Send a natural-language task directly to your Atelier primary workspace",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "text",
+          "placeholder": "Draft essay tomorrow 9am !high #Writing",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "quick-memo",
+      "title": "Quick Memo",
+      "subtitle": "Atelier",
+      "description": "Capture a timestamped memo into your primary workspace",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "body",
+          "placeholder": "Thought or note...",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "save-bookmark",
+      "title": "Save Bookmark",
+      "subtitle": "Atelier",
+      "description": "Save a URL with collection and tags to Atelier Bookmarks",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "url",
+          "placeholder": "https://example.com/article",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "search-workspace",
+      "title": "Search Workspace",
+      "subtitle": "Atelier",
+      "description": "Search tasks, memos, books, bookmarks, content, and gallery items across your primary workspace",
+      "mode": "view"
+    },
+    {
+      "name": "todays-cockpit",
+      "title": "Today's Cockpit & Ideal Week",
+      "subtitle": "Atelier",
+      "description": "View your Daily Intention, Next Moves, and Ideal Week focus frames",
+      "mode": "view"
+    },
+    {
+      "name": "start-focus-sprint",
+      "title": "Start Focus Sprint / Aperture",
+      "subtitle": "Atelier",
+      "description": "Start an Atelier Focus Sprint timer and toggle Aperture optical depth-of-field",
+      "mode": "view"
+    },
+    {
+      "name": "open-content-pipeline",
+      "title": "Open Content Pipeline",
+      "subtitle": "Atelier",
+      "description": "Browse Idea, Script, Production, and Published studio pieces",
+      "mode": "view"
+    },
+    {
+      "name": "open-reading-room",
+      "title": "Open Reading Room",
+      "subtitle": "Atelier",
+      "description": "Browse active books, reading progress, highlights, and open the Reading Room",
+      "mode": "view"
+    },
+    {
+      "name": "open-profile-stats",
+      "title": "Open Profile Stats",
+      "subtitle": "Atelier",
+      "description": "Inspect studio streak, weekly output pulse, gallery boards, and local Hub status",
+      "mode": "view"
+    },
+    {
+      "name": "configure-workspace",
+      "title": "Configure Primary Workspace",
+      "subtitle": "Atelier",
+      "description": "Choose your primary workspace (Notion, Obsidian, Evernote, Logseq, Joplin, Apple Notes, Todoist) and manage Atelier OAuth",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "transportMode",
+      "type": "dropdown",
+      "title": "Connection Mode",
+      "description": "Connect through atelier.irakozehornet.com (OAuth PKCE) or local Atelier Hub loopback (127.0.0.1:47821)",
+      "required": true,
+      "default": "auto",
+      "data": [
+        { "title": "Auto (Cloud + Local Hub)", "value": "auto" },
+        { "title": "Atelier Cloud (atelier.irakozehornet.com)", "value": "cloud" },
+        { "title": "Local Atelier Hub (127.0.0.1:47821)", "value": "hub" }
+      ]
+    },
+    {
+      "name": "primaryWorkspace",
+      "type": "dropdown",
+      "title": "Primary Workspace",
+      "description": "Default destination workspace for routed captures and search",
+      "required": true,
+      "default": "notion",
+      "data": [
+        { "title": "Notion", "value": "notion" },
+        { "title": "Obsidian (Atelier Hub)", "value": "obsidian" },
+        { "title": "Evernote", "value": "evernote" },
+        { "title": "Logseq (Atelier Hub)", "value": "logseq" },
+        { "title": "Joplin (Atelier Hub)", "value": "joplin" },
+        { "title": "SiYuan (Atelier Hub)", "value": "siyuan" },
+        { "title": "Apple Notes (macOS Hub)", "value": "apple-notes" },
+        { "title": "Bear (macOS Hub)", "value": "bear" },
+        { "title": "Capacities", "value": "capacities" },
+        { "title": "Craft", "value": "craft" },
+        { "title": "Todoist", "value": "todoist" },
+        { "title": "Google Calendar", "value": "google-calendar" }
+      ]
+    },
+    {
+      "name": "hubPort",
+      "type": "textfield",
+      "title": "Local Atelier Hub Port",
+      "description": "Loopback port for local Atelier Hub (default 47821)",
+      "required": false,
+      "default": "47821",
+      "placeholder": "47821"
+    },
+    {
+      "name": "hubToken",
+      "type": "password",
+      "title": "Local Atelier Hub Token",
+      "description": "Optional X-Atelier-Hub-Token for local loopback requests",
+      "required": false
+    },
+    {
+      "name": "demoMode",
+      "type": "checkbox",
+      "title": "Reviewer Demo Mode",
+      "label": "Use offline deterministic Reviewer Demo data",
+      "description": "Allows testing all commands without signing into an Atelier account",
+      "required": false,
+      "default": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.86.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.6.0"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "test": "node --test test/*.test.mjs"
+  }
+}
